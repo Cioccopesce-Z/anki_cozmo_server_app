@@ -1,0 +1,28 @@
+import pycozmo
+
+expressions = [
+        pycozmo.expressions.Anger(),
+        pycozmo.expressions.Sadness(),
+        pycozmo.expressions.Happiness(),
+        pycozmo.expressions.Surprise(),
+        pycozmo.expressions.Disgust(),
+        pycozmo.expressions.Fear(),
+        pycozmo.expressions.Pleading(),
+        pycozmo.expressions.Vulnerability(),
+        pycozmo.expressions.Despair(),
+        pycozmo.expressions.Guilt(),
+        pycozmo.expressions.Disappointment(),
+        pycozmo.expressions.Embarrassment(),
+        pycozmo.expressions.Horror(),
+        pycozmo.expressions.Skepticism(),
+        pycozmo.expressions.Annoyance(),
+        pycozmo.expressions.Fury(),
+        pycozmo.expressions.Suspicion(),
+        pycozmo.expressions.Rejection(),
+        pycozmo.expressions.Boredom(),
+        pycozmo.expressions.Tiredness(),
+        pycozmo.expressions.Asleep(),
+        pycozmo.expressions.Confusion(),
+        pycozmo.expressions.Amazement(),
+        pycozmo.expressions.Excitement(),
+    ]
