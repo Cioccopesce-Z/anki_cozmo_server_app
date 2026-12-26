@@ -8,6 +8,7 @@ from PIL import Image
 
 LATEST_IMAGE_SEEN = None
 
+
 def make_an_image_displayable(im):
     im = im.resize((68, 17))
     # Convert to binary image.

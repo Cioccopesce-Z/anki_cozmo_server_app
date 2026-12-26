@@ -5,11 +5,12 @@ import pycozmo
 from constants import (
     BASE_WHEEL_SPEED, BASE_WHEEL_ACCEL, UNIT, ON_WHEEL_OR
 )
+from robot import jhonny
 
 
 #mapping and moving function --------------------------------------------
-SX_FREE   = 0
-DX_FREE   = 1
+SX_FREE = 0
+DX_FREE = 1
 BOTH_FREE = 2
 
 
@@ -29,7 +30,10 @@ def rotate(angle: int, speed_deg_s: float = 90, accel_deg_s2: float = 300, tol_d
     jhonny.change_orientation(ON_WHEEL_OR)
     return True
 
+
 CALIBRATION_X_UNIT = 1.06
+
+
 def move_x_unit(x: int) -> bool:
     cli = jhonny.jhonny_cli
     distance = abs(x) * UNIT
@@ -54,8 +58,11 @@ def move_x_unit(x: int) -> bool:
         climb_obstacle(cli)
     return arrived
 
+
 GOTO_CALIBRATION = 1.14
-def go_to_location(to_x: float, to_y: float) -> bool:
+
+
+def go_to_location(to_x: float, to_y: float) -> None:
 
     to_y *= GOTO_CALIBRATION
     #print(f"to_y = {to_y}")
@@ -63,6 +70,7 @@ def go_to_location(to_x: float, to_y: float) -> bool:
     target = pycozmo.util.Pose(to_x, to_y, 0.0, angle_z=pycozmo.util.Angle(degrees=0.0))
     jhonny.jhonny_cli.go_to_pose(target, relative_to_robot=True)
     jhonny.change_orientation(ON_WHEEL_OR)
+
 
 def drive_until_stuck(cli, speed, a, t, stall_frac=0.3, stall_time=0.4):
     """Guida per t secondi. Ritorna True se arriva in fondo, False se si blocca."""
@@ -87,9 +95,12 @@ def drive_until_stuck(cli, speed, a, t, stall_frac=0.3, stall_time=0.4):
     cli.stop_all_motors()
     return True
 
+
 def climb_obstacle(cli):
     cli.set_lift_height(pycozmo.robot.MAX_LIFT_HEIGHT.mm)   # 92 mm, braccia su
     time.sleep(1.0)                       # set_lift_height non blocca: aspetta
     cli.drive_wheels(40, 40, lwheel_acc=100, rwheel_acc=100)
     time.sleep(0.8)                       # braccia sopra l'ostacolo
     cli.set_lift_height(pycozmo.robot.MIN_LIFT_HEIGHT.mm)   # 32 mm, spingi giù
+    time.sleep(1.0)
+    cli.stop_all_motors()

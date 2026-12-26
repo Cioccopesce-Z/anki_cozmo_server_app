@@ -4,11 +4,11 @@ from constants import ON_WHEEL_OR, VALID_STATUS_OF_ORIENTATION
 
 
 class robot_class:
-    def __init__ (self, client: pycozmo.client.Client = None, expression: str = "procedural",face_is_clear: bool = True, is_moving: bool = False,
-                    is_up: bool = False, is_falling: bool = False, fall_intensity: float = 0.0,
-                    fall_duration: int = 0, battery_voltage: float = 0.0, 
-                    is_poked: bool = False, is_button_pressed: bool = False, is_on_charge: bool = False, 
-                    is_on_a_cliff: bool = False, orientation: int = ON_WHEEL_OR, angle: int = 0):
+    def __init__(self, client: pycozmo.client.Client = None, expression: str = "procedural", face_is_clear: bool = True, is_moving: bool = False,
+                 is_up: bool = False, is_falling: bool = False, fall_intensity: float = 0.0,
+                 fall_duration: int = 0, battery_voltage: float = 0.0,
+                 is_poked: bool = False, is_button_pressed: bool = False, is_on_charge: bool = False,
+                 is_on_a_cliff: bool = False, orientation: int = ON_WHEEL_OR, angle: int = 0):
 
         #a brief sum of the robot state as variables setted by the handler
         self.jhonny_cli = client
@@ -40,7 +40,7 @@ class robot_class:
                 f"since the new orientation isn't valid. "
                 f"Keeping the previous one: {self.orientation}"
             )
-            
+
         else:
             self.orientation = orientation
 
@@ -56,5 +56,8 @@ class robot_class:
             self.jhonny_cli.clear_screen()
             self.expression = "procedural"
             self.face_is_clear = True
-    
+
 #jhonny as the name of my trusted drug dealer is the robot client
+
+
+jhonny = robot_class()
