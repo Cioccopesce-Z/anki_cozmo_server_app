@@ -34,12 +34,12 @@ from silero_vad_lite import SileroVAD
 import numpy as np
 from faster_whisper import WhisperModel
 from shared.constants import (deb, WAKE_WORD, STOP_LISTENING_WORD)
-from share.enviroments_variables import enviroment_state
+from shared.enviroments_variables import enviroment_state
 
 
 print("Caricamento modello...", flush=True)
 
-model = WhisperModel("small", device="cpu", compute_type="int8")
+model = WhisperModel("medium", device="cpu", compute_type="int8")
 
 print("Modello caricato!", flush=True)
 
@@ -134,9 +134,11 @@ def transcribe(audio):
 
     if WAKE_WORD in text.lower().strip() and enviroment_state.wake_word_prounaunced == False:
         enviroment_state.wake_word_prounaunced = True
+        enviroment_state.asks_to_stop_listen = False
 
     if STOP_LISTENING_WORD.fullmatch(text.lower()) and enviroment_state.wake_word_prounaunced == True:
         enviroment_state.asks_to_stop_listen = True
+        enviroment_state.wake_word_prounaunced = False
 
     enviroment_state.LAST_AUDIO_TRANSCRIBED_TEXT = text
     if deb: print("Hai detto:", text, flush=True)

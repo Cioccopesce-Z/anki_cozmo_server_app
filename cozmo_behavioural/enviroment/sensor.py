@@ -4,6 +4,7 @@ import pycozmo
 from shared.constants import (
     deb,
     ON_WHEEL_OR, ON_BACK_OR, ON_FRONT_OR, ON_HIS_LEFT_OR, ON_HIS_RIGHT_OR,
+    CAMERA_CENTER_X, CAMERA_CENTER_Y, MAX_OFFSET_X, MAX_OFFSET_Y, SMOOTHING,
 )
 
 from shared.enviroments_variables import enviroment_state
@@ -98,24 +99,32 @@ def on_robot_orientation_change(cli: pycozmo.Client, orientation: pycozmo.robot.
     if orientation == pycozmo.robot.RobotOrientation.ON_THREADS:
         if (deb):
             print("On threads.")
-        enviroment_state.change_orientation(ON_WHEEL_OR)
+        enviroment_state.orientation = ON_WHEEL_OR
     elif orientation == pycozmo.robot.RobotOrientation.ON_BACK:
         if (deb):
             print("On back.")
-        enviroment_state.change_orientation(ON_BACK_OR)
+        enviroment_state.orientation = ON_BACK_OR
     elif orientation == pycozmo.robot.RobotOrientation.ON_FACE:
         if (deb):
             print("On front.")
-        enviroment_state.change_orientation(ON_FRONT_OR)
+        enviroment_state.orientation = ON_FRONT_OR
     elif orientation == pycozmo.robot.RobotOrientation.ON_LEFT_SIDE:
         if (deb):
             print("On left side.")
-        enviroment_state.change_orientation(ON_HIS_LEFT_OR)
+        enviroment_state.orientation = ON_HIS_LEFT_OR
     elif orientation == pycozmo.robot.RobotOrientation.ON_RIGHT_SIDE:
         if (deb):
             print("On right side.")
-        enviroment_state.change_orientation(ON_HIS_RIGHT_OR)
+        enviroment_state.orientation = ON_HIS_RIGHT_OR
 
 
 def on_new_image_form_camera(cli, image):
     enviroment_state.LATEST_IMAGE_SEEN = image
+
+def on_motion(cli, motion):
+    x, y = motion.centroid
+    target_x = (CAMERA_CENTER_X - x) / CAMERA_CENTER_X * MAX_OFFSET_X
+    target_y = (y - CAMERA_CENTER_Y) / CAMERA_CENTER_Y * MAX_OFFSET_Y
+
+    enviroment_state.look_x += (target_x - enviroment_state.look_x) * SMOOTHING
+    enviroment_state.look_y += (target_y - enviroment_state.look_y) * SMOOTHING
