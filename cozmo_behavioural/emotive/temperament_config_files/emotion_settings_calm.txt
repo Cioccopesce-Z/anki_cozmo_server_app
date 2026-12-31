@@ -1,0 +1,96 @@
+# temperament: calm
+# multiplies how much each emotion goes UP
+# 1.0 = normal, 2.0 = double, 0.5 = half
+
+wobble = 0.5   # size of the random step
+pull = 0.02    # how fast it returns to rest
+
+randomness = 0.1
+
+rage = 0.3
+imatient = 0.4
+joy = 1.0
+fear = 0.4
+curiosity = 1.0
+boredom = 0.5
+tiredness = 1.0
+agitation = 0.4
+need_a_rest = 1.0
+suspicious = 0.6
+
+# base increases, before the multiplier
+
+# POKE
+base_poke_imatient_value = 7.5
+base_poke_suspicious_value = 2.5
+base_poke_rage_value = 2.5
+base_poke_agitation_value = 5
+base_poke_curiosity_value = 2.5
+
+# BUTTON PRESSED
+base_button_curiosity_value = 5
+base_button_agitation_value = 2.5
+
+# PICKED UP
+base_picked_up_curiosity_value = 5
+base_picked_up_fear_value = 5
+base_picked_up_suspicious_value = 7.5
+base_picked_up_agitation_value = 5
+
+# FALL
+base_fall_fear_value = 25
+base_fall_agitation_value = 25
+base_fall_rage_value = 2.5
+
+# CLIFF
+base_cliff_fear_value = 15
+base_cliff_suspicious_value = 5
+base_cliff_agitation_value = 7.5
+
+# WAKE WORD
+base_wake_word_joy_value = 5
+base_wake_word_curiosity_value = 10
+base_wake_word_agitation_value = 2.5
+
+# SENTENCE UNDERSTOOD
+base_understood_joy_value = 2.5
+base_understood_curiosity_value = 5
+
+# ASKED TO STOP LISTENING
+base_stop_boredom_value = 5
+
+# SOMEONE IS TALKING
+base_talking_curiosity_value = 0.1
+base_talking_joy_value = 0.02
+base_talking_suspicious_value = 0.05
+
+# silence
+base_silence_boredom_value = 0.05
+
+# FOLLOW MODE
+base_follow_joy_value = 0.05
+base_follow_curiosity_value = 0.1
+base_follow_need_a_rest_value = 0.01
+
+# MOVING
+base_moving_tiredness_value = 0.01
+base_moving_need_a_rest_value = 0.005
+
+# CHARGING
+base_charging_boredom_value = 0.2
+
+# not_charging
+base_not_charging_need_a_rest_value = 0.01
+
+# BATTERY IS LOW
+base_battery_low_need_a_rest_value = 0.05
+base_battery_low_tiredness_value = 0.05
+base_battery_low_imatient_value = 0.05
+
+# battery_critical
+base_battery_critical_need_a_rest_value = 0.1
+base_battery_critical_tiredness_value = 0.1
+base_battery_critical_imatient_value = 0.05
+
+# CALMING DOWN over time
+base_calm_need_a_rest_value = 0.001

@@ -33,8 +33,8 @@ class enviroment_and_self:
         self.asks_to_stop_listen: bool = False
         self.look_x: float = 0.0
         self.look_y: float = 0.0
-        self.oggetti_tracked: dict = {}
 
+    #claude has done the pesants work
     def __str__(self) -> str:
         si_no = lambda v: "sì" if v else "no"
         orientamenti = ["sulle ruote", "sulla schiena", "a faccia in giù",
@@ -43,9 +43,6 @@ class enviroment_and_self:
         immagine = "nessuna" if self.LATEST_IMAGE_SEEN is None else "{}x{}".format(*self.LATEST_IMAGE_SEEN.size)
         audio = "nessuno" if self.LAST_AUDIO_LISTENED is None else f"{len(self.LAST_AUDIO_LISTENED) / 16000:.1f} s"
 
-        # list() fa una copia, così il thread del tracking può modificare il dizionario intanto
-        oggetti = [f"    #{o.id} {o.nome}: x={o.x} y={o.y} raggio={o.raggio}"
-                   for o in list(self.oggetti_tracked.values())]
 
         return "\n".join([
             "===== STATO DI COZMO =====",
@@ -60,8 +57,6 @@ class enviroment_and_self:
             "Vista",
             f"  sguardo: x={self.look_x:+.1f} y={self.look_y:+.1f} | follow: {si_no(self.ENABLE_FOLLOW)}",
             f"  ultima immagine: {immagine}",
-            f"  oggetti tracciati: {len(oggetti)}",
-            *oggetti,
             "Udito",
             f"  qualcuno parla: {si_no(self.someone_is_talking)} | trascritto: {si_no(self.someone_talking_and_transcribed)}",
             f"  wake word: {si_no(self.wake_word_prounaunced)} | chiede stop: {si_no(self.asks_to_stop_listen)}",
@@ -71,14 +66,17 @@ class enviroment_and_self:
 
     
 
-#jhonny as the name of my trusted drug dealer is the robot client
+# jhonny as the name of my trusted drug dealer is the robot client
+# this comment come from another test module where the cli was called indeed jhonny, im still attached to it
 enviroment_state = enviroment_and_self()
 
+
+#d eprecated, i changed my mind, changing format is a waste and annoying
 ENVIROMENT_DICT: dict = {}
 
 
 def update_enviroment_dict() -> dict:
-    """Crea (alla prima chiamata) e aggiorna il dizionario globale."""
+    """call before reading the dictionary"""
     ENVIROMENT_DICT.update(vars(enviroment_state))
     ENVIROMENT_DICT["updated_at"] = time.time()
     return ENVIROMENT_DICT
