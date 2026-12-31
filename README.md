@@ -4,4 +4,4 @@ its a small project that tries to revive the anki cozmo v01 robot using the pyth
 it does include a stimulus reception, an emotion and a decisional engine, integrated with local ai for stt and tts and reasoning
 about more complex question.
 
-i would lime to Say It Is not vibe coded, i use Claude for repeting job as renaming ripetitive module name
+i would like to Say It Is not vibe-coded, i use Claude for repeting job as renaming ripetitive module name
