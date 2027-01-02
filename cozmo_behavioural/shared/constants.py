@@ -3,7 +3,15 @@ import pycozmo
 
 deb = False
 
-WAKE_WORD = "cosmo"
+#easier ive tested the module now they are deprecated but used in robot/cubes.py in the identify module
+#i hate how if someone will delete this, the change wouldnt have been caught because it check at runtime,
+#i suggest, but cause im really proud of it and i have tatooed it, check out my other repo Cioccopesce-Z/fegh
+REDL = pycozmo.lights.red_light
+GREENL = pycozmo.lights.green_light
+BLUEL = pycozmo.lights.blue_light
+OFFL = pycozmo.lights.off_light
+
+WAKE_WORD = ("cosmo", "cozmo")
 STOP_LISTENING_WORD = re.compile(r"\W*stop\W*")  # solo "stop", anche con punteggiatura
 
 frame_rate = 15  # usato da test_vision/vision.py
@@ -20,6 +28,21 @@ ON_BACK_OR           =  1
 ON_FRONT_OR          =  2
 ON_HIS_LEFT_OR       =  3
 ON_HIS_RIGHT_OR      =  4
+
+COLORS = {
+    "red":     (255, 0, 0),
+    "green":   (0, 255, 0),
+    "blue":    (0, 0, 255),
+    "yellow":  (255, 255, 0),
+    "cyan":    (0, 255, 255),
+    "magenta": (255, 0, 255),
+    "orange":  (255, 128, 0),
+    "purple":  (128, 0, 255),
+    "pink":    (255, 64, 160),
+    "white":   (255, 255, 255),
+    "a_color": (246, 179, 160),
+}
+
 
 VALID_STATUS_OF_ORIENTATION = {ON_WHEEL_OR, ON_BACK_OR, ON_FRONT_OR, ON_HIS_LEFT_OR, ON_HIS_RIGHT_OR}
 

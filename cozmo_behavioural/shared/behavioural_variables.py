@@ -22,6 +22,7 @@ class emotive_class:
         self.was_up = False
         self.had_stop_request = False
         self.had_transcription = False
+        
 
     def limit(self, value):
         return max(1, min(100, value))
