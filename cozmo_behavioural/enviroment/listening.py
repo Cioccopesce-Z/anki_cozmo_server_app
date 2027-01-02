@@ -68,10 +68,9 @@ def listen():
     silenzio = 0
     max_silenzio = int(SILENZIO_FINE * SAMPLE_RATE / CHUNK)
     max_chunk = int(MAX_SEC * SAMPLE_RATE / CHUNK)
-    pausa = int(0.3 * SAMPLE_RATE / CHUNK)   # solo per i print
 
     enviroment_state.someone_is_talking = False
-    
+    #claude has done the dedub print, thats why the flush
     try:
         with sd.InputStream(samplerate=SAMPLE_RATE, channels=1, dtype="float32", blocksize=CHUNK) as stream:
             while True:
@@ -86,17 +85,18 @@ def listen():
                     if voce:
 
                         enviroment_state.someone_is_talking = True
+                        enviroment_state.someone_talking_and_transcribed = False
                         
                         registrazione = list(pre_roll)
                         if deb: print(f"[listen] voce rilevata (prob {prob:.2f})", flush=True)
                 else:
                     registrazione.append(chunk)
                     if voce:
-                        if deb and silenzio >= pausa: print("[listen] riprende a parlare", flush=True)
+                        if deb: print("[listen] riprende a parlare", flush=True)
                         silenzio = 0
                     else:
                         silenzio += 1
-                        if deb and silenzio == pausa: print("[listen] pausa...", flush=True)
+                        if deb: print("[listen] pausa...", flush=True)
 
                     if silenzio >= max_silenzio:
                         if deb: print("[listen] fine: silenzio", flush=True)
@@ -125,20 +125,22 @@ def transcribe(audio):
     
     text = "".join(segment.text for segment in segments)
 
-    #it use to allucinate and print something about QTSS
+    #it use to allucinate and print something about QTSS or some
     if "QTSS" in text:
         text = ""
 
     if text == "": enviroment_state.someone_talking_and_transcribed = False
     else: enviroment_state.someone_talking_and_transcribed = True
 
-    if WAKE_WORD in text.lower().strip() and enviroment_state.wake_word_prounaunced == False:
-        enviroment_state.wake_word_prounaunced = True
-        enviroment_state.asks_to_stop_listen = False
-
     if STOP_LISTENING_WORD.fullmatch(text.lower()) and enviroment_state.wake_word_prounaunced == True:
         enviroment_state.asks_to_stop_listen = True
         enviroment_state.wake_word_prounaunced = False
 
+    #i prefer to get it confused more when someone calling him than when asking hiim to stop listening
+    if text.lower().strip() in WAKE_WORD and enviroment_state.wake_word_prounaunced == False:
+        enviroment_state.wake_word_prounaunced = True
+        enviroment_state.asks_to_stop_listen = False
+
+    
     enviroment_state.LAST_AUDIO_TRANSCRIBED_TEXT = text
     if deb: print("Hai detto:", text, flush=True)

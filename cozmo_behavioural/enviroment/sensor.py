@@ -1,23 +1,54 @@
 from threading import Timer
+import time
 import pycozmo
 
 from shared.constants import (
     deb,
     ON_WHEEL_OR, ON_BACK_OR, ON_FRONT_OR, ON_HIS_LEFT_OR, ON_HIS_RIGHT_OR,
     CAMERA_CENTER_X, CAMERA_CENTER_Y, MAX_OFFSET_X, MAX_OFFSET_Y, SMOOTHING,
+    COLORS
 )
 
 from shared.enviroments_variables import enviroment_state
 
 
+ 
 #handler
+def on_cube_event(cli, packet):
+    event_name = type(packet).__name__
+    cube_number = packet.object_id
+
+    if deb: print(event_name, cube_number)
+
+    if event_name == "ObjectAccel":
+        enviroment_state.cube_accel[cube_number] = (
+            packet.accel_x,
+            packet.accel_y,
+            packet.accel_z,
+        )
+
+    elif event_name == "ObjectTapped":   # count te taps 
+                                        # so u can see the changes maybe? not necessary bu i feel like
+                                        #it can get usefull in some game or for some personalisation
+        old_taps = enviroment_state.cube_taps.get(cube_number, 0)
+        enviroment_state.cube_taps[cube_number] = old_taps + packet.num_taps
+
+    elif event_name == "ObjectMoved":
+        enviroment_state.cube_moving[cube_number] = True
+
+    elif event_name == "ObjectStoppedMoving":
+        enviroment_state.cube_moving[cube_number] = False
+
+    elif event_name == "ObjectUpAxisChanged":  #it also gives the name, idk who is keeping this old ass robot alive
+        enviroment_state.cube_up_axis[cube_number] = packet.axis.name
+
+
 def on_robot_state(conn: pycozmo.conn.Connection, pkt: pycozmo.protocol_encoder.RobotState) -> None:
     if (deb):
         print("Battery level: {:.01f} V".format(pkt.battery_voltage))
     enviroment_state.accel_x = int(pkt.accel_x)
     enviroment_state.accel_y = int(pkt.accel_y)
     enviroment_state.battery_voltage = pkt.battery_voltage
-
 
 def on_robot_poked(conn: pycozmo.conn.Connection, pkt: pycozmo.protocol_encoder.RobotPoked) -> None:
     if (deb):
