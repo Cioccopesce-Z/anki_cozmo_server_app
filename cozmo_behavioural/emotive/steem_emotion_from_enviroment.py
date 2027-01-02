@@ -37,8 +37,10 @@ def random_factor():
 
 
 def increase(base_name, emotion_name):
-    """base value * temperament multiplier * a bit of randomness"""
-
+    """
+    base value * temperament multiplier * a bit of randomness
+    got from the settings
+    """
     return settings[base_name] * settings[emotion_name] * random_factor()
 
 
@@ -163,16 +165,22 @@ def update_emotions(emotion_var_class=emotions, state=enviroment_state):
         emotion_var_class.need_a_rest += increase("base_not_charging_need_a_rest_value", "need_a_rest")
 
     # BATTERY IS LOW
-    if 3.5 < state.battery_voltage < 3.7:
+    if 3.7 < state.battery_voltage < 3.9:
         emotion_var_class.need_a_rest += increase("base_battery_low_need_a_rest_value", "need_a_rest")
         emotion_var_class.tiredness += increase("base_battery_low_tiredness_value", "tiredness")
         emotion_var_class.imatient += increase("base_battery_low_imatient_value", "imatient")
-    elif 0 < state.battery_voltage <= 3.5:
+    elif 0 < state.battery_voltage <= 3.6:
         emotion_var_class.need_a_rest += increase("base_battery_critical_need_a_rest_value", "need_a_rest")
         emotion_var_class.tiredness += increase("base_battery_critical_tiredness_value", "tiredness")
         emotion_var_class.imatient += increase("base_battery_critical_imatient_value", "imatient")
         emotion_var_class.curiosity -= 0.5
         emotion_var_class.joy -= 0.5
+
+    if 1 <= state.number_of_cubes_found < 3:
+        emotion_var_class.joy += increase("base_between_one_and_two_cubes_conntecte_joy_value","joy")
+    elif state.number_of_cubes_found >= 3: #idk if u can connect more then 3 cubes
+        emotion_var_class.joy += increase("base_all_cubes_are_connected_joy_value","joy")
+
 
     # CALMING DOWN over time
     calm_down(emotion_var_class)
