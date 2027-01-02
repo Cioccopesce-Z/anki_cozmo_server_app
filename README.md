@@ -53,6 +53,7 @@ Current experiments include:
 - Environmental and physical state monitoring.
 - An initial emotional state model with configurable temperaments.
 - Autonomous behavioural architecture.
+- Now also cube identification and state.
 
 ## Project Status
 
@@ -62,4 +63,7 @@ The project is currently in an experimental development stage. Several perceptio
 
 The long-term vision is to make Cozmo feel less like a programmed toy and more like a small autonomous entity, with its own behavioural tendencies, reactions and personality.
 
-i would like to Say It Is not vibe-coded, i use Claude for repeting job as renaming ripetitive module name and waiting readmes
+i would like to Say It Is not vibe-coded, i use Claude for repeting job as renaming ripetitive module name and waiting readmes, i also
+specify in the comment what as he done, that being said the code logic and everything is human made and every line that is functional, not just debug, is human too.
+
+i prefer to say this because i work and im still up doing macro commits
